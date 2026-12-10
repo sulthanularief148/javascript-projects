@@ -1,24 +1,79 @@
-# JavaScript Topics
+# JavaScript Projects & Study Notes
 
-## Prerequisite and Intro
+A collection of small vanilla JavaScript projects and topic-by-topic study notes, built while learning and teaching core JavaScript: DOM manipulation, events, conditionals, array methods, `fetch`, Promises, `async`/`await` and `localStorage`.
+
+> A learning and practice repository. Each project is a self-contained HTML page with a `script.js` file; most use Tailwind CSS from the CDN for styling, and none require a build step.
+
+## Projects
+
+| Project | Folder | What it does | Concepts practised |
+| --- | --- | --- | --- |
+| Celsius to Fahrenheit | `celcius-to-farenheit/` | Converts a temperature with input validation | Functions, DOM, validation |
+| Centimetres to Inches | `covert-to-inches/` | Converts cm to inches | DOM, class toggling |
+| Word Count | `word-count/` | Counts the characters typed in a text area | String length, DOM |
+| FD Calculator | `fd-calculator/` | Shows the fixed-deposit interest rate for a given tenure | `if`/`else if`, validation |
+| Select City | `select-city/` | Shows state, population and language for a chosen city | `switch`, `<select>` |
+| Job Eligibility Checker | `job-eligibility-checker/` | Gives a result based on the selected education level | Radio inputs, `switch` |
+| Color Changer | `color-changer/` | Generates a random hex colour for the background | `Math.random`, arrays |
+| Basic Calculator | `basic-calculator/` | Calculator whose whole page is built from JavaScript, with no HTML markup | `createElement`, DOM tree |
+| Digital Clock | `digital-clock/` | Live 12-hour clock with AM/PM | `Date`, `setInterval` |
+| To-Do List | `todo-list/` | Add and remove tasks that survive a page reload | `localStorage`, JSON |
+| Currency Converter | `currency-converter/` | Live exchange rates via the Frankfurter API | `fetch`, `async`/`await` |
+| Weather App | `weather-api/` | Current weather for a city via the OpenWeatherMap API | `fetch`, API keys, JSON |
+| Random Joke | `random-joke-apis/` | Fetches a random joke from JokeAPI | `fetch`, Promises |
+| Interview Problems | `js-interview-problems/` | Recursion and classic algorithm exercises (factorial, Fibonacci, searching, sorting) | Recursion, algorithms |
+| JS Concepts | `jsconcepts/` | One file per topic: arrays, objects, loops, functions, callbacks, higher-order functions, map/filter/reduce, Promises, `async`/`await`, APIs, Math and string methods | Core language |
+
+## Running a project
+
+No installation is needed. Open any project's `index.html` in a browser, or serve the folder for a cleaner experience:
+
+```bash
+git clone https://github.com/sulthanularief148/javascript-projects.git
+cd javascript-projects
+npx serve .          # or use the VS Code Live Server extension
+```
+
+Then open, for example, http://localhost:3000/todo-list/.
+
+**Weather App:** get a free API key from https://openweathermap.org and set it as `apikey` in `weather-api/script.js`. Keep real keys out of public commits.
+
+## Repository structure
+
+```
+<project-name>/
+├── index.html      Page markup (Tailwind CSS via CDN)
+└── script.js       Project logic
+jsconcepts/         Topic files with runnable examples
+assets/             Images used in the notes and lessons
+tailwind.config.js  Tailwind configuration
+```
+
+---
+
+## JavaScript topics (study notes)
+
+The notes below outline the syllabus these projects were built around.
+
+### Prerequisite and Intro
 
 - **Installing VS Code and Getting Started**
 - **Basic Knowledge of HTML and CSS**
 - **Chrome Browser**
 
-## Variables
+### Variables
 
 - What are Variables?
 - Types of Variables: `let`, `const`, `var`
 
-## External JS
+### External JS
 
 - Linking External JavaScript Files
 - Best Practices for Organizing JavaScript Code
 
-## Operators
+### Operators
 
-### Arithmetic Operators
+#### Arithmetic Operators
 
 Arithmetic operators perform mathematical calculations.
 
@@ -35,7 +90,7 @@ Arithmetic operators perform mathematical calculations.
 - **Exponentiation (`**`)\*\*
   - Example: `let power = 2 ** 3; // 8`
 
-### Comparison Operators
+#### Comparison Operators
 
 Comparison operators are used to compare two values and return a Boolean (`true` or `false`).
 
@@ -56,7 +111,7 @@ Comparison operators are used to compare two values and return a Boolean (`true`
 - **Less Than or Equal (`<=`)**
   - Example: `5 <= 3; // false`
 
-### Logical Operators
+#### Logical Operators
 
 Logical operators are used to combine multiple Boolean expressions.
 
@@ -67,7 +122,7 @@ Logical operators are used to combine multiple Boolean expressions.
 - **NOT (`!`)**
   - Example: `!true; // false`
 
-### Assignment Operators
+#### Assignment Operators
 
 Assignment operators are used to assign values to variables.
 
@@ -86,26 +141,26 @@ Assignment operators are used to assign values to variables.
 - **Exponentiation Assignment (`**=`)\*\*
   - Example: `x **= 2; // equivalent to x = x ** 2;`
 
-## Prompt
+### Prompt
 
 - Using `prompt()` to Get User Input
 - Validating User Input
 
-## Math Object
+### Math Object
 
 - Common Methods:
   - `Math.round()`, `Math.floor()`, `Math.ceil()`, `Math.random()`, `Math.abs()`
 - Mathematical Constants:
   - `Math.PI`, `Math.E`
 
-## Data Types
+### Data Types
 
 - **Primitive Types**
   - String, Number, Boolean, Null, Undefined, Symbol
 - **Reference Types**
   - Objects, Arrays, Functions
 
-### Primitive Types
+#### Primitive Types
 
 Primitive data types are the most basic data types in JavaScript. They are immutable and stored directly in the variable.
 
@@ -171,7 +226,7 @@ Primitive data types are the most basic data types in JavaScript. They are immut
    - A unique and immutable primitive value primarily used as object property keys.
    - Example: `let sym = Symbol("description");`
 
-### Reference Types
+#### Reference Types
 
 Reference types are objects that are more complex than primitive types. They are mutable and stored by reference.
 
@@ -220,21 +275,17 @@ Reference types are objects that are more complex than primitive types. They are
      - `Function.prototype.bind(thisArg, arg1, arg2, ...)`: Creates a new function that, when called, has its `this` keyword set to the provided value.
        - Example: `let boundGreet = greet.bind(null);`
 
-## Template Literals
+### Template Literals
 
 - Syntax: Using backticks (`` ` ``)
 - Multiline Strings
 - String Interpolation
 
-## DOM (Document Object Model)
+### DOM (Document Object Model)
 
 The DOM is a programming interface for web documents. It represents the structure of a document as a tree of objects, allowing you to manipulate its content, structure, and style.
 
-## DOM (Document Object Model)
-
-The DOM is a programming interface for web documents. It represents the structure of a document as a tree of objects, allowing you to manipulate its content, structure, and style.
-
-### Selecting Elements
+#### Selecting Elements
 
 Selecting elements is the first step to interact with them in the DOM. Here are some common methods:
 
@@ -283,7 +334,7 @@ Selecting elements is the first step to interact with them in the DOM. Here are 
      const allButtons = document.querySelectorAll(".btn");
      ```
 
-### Manipulating Elements
+#### Manipulating Elements
 
 Once elements are selected, you can manipulate their content, style, and attributes.
 
@@ -333,7 +384,7 @@ Once elements are selected, you can manipulate their content, style, and attribu
      link.removeAttribute("target"); // Removes the target attribute
      ```
 
-### Creating and Removing Elements
+#### Creating and Removing Elements
 
 You can dynamically create and remove elements from the DOM.
 
@@ -373,7 +424,7 @@ You can dynamically create and remove elements from the DOM.
      container.replaceChild(newDiv, oldDiv); // Replaces oldDiv with newDiv
      ```
 
-### Event Handling
+#### Event Handling
 
 Event handling allows you to execute code in response to user actions.
 
@@ -426,57 +477,57 @@ Event handling allows you to execute code in response to user actions.
      });
      ```
 
-### Summary
+#### Summary
 
 The DOM provides a powerful way to interact with web documents. By selecting, manipulating, creating, and handling events on elements, you can build dynamic and interactive web applications.
 
 Feel free to ask if you need further details or examples on any specific section!
 
-## Arrays
+### Arrays
 
 - Creating Arrays
 - Accessing and Modifying Elements
 - Common Array Methods:
   - `push()`, `pop()`, `shift()`, `unshift()`, `splice()`, `slice()`
 
-## 2D Arrays
+### 2D Arrays
 
 - Creating 2D Arrays
 - Accessing Elements
 - Iterating Through 2D Arrays
 
-## Array Methods
+### Array Methods
 
 - **ForEach**
 - **Map**
 - **Filter**
 - **Reduce**
 
-## If Else
+### If Else
 
 - Basic Syntax
 - Nested If Statements
 - Ternary Operator
 
-## Switch
+### Switch
 
 - Basic Syntax
 - Use Cases and Examples
 
-## Event Listener
+### Event Listener
 
 - Adding Event Listeners
 - Removing Event Listeners
 - Event Object
 
-## Objects
+### Objects
 
 - Creating Objects
 - Accessing and Modifying Properties
 - Methods in Objects
 - Object Destructuring
 
-## Loops
+### Loops
 
 - **For Loop**
 - **While Loop**
@@ -484,28 +535,28 @@ Feel free to ask if you need further details or examples on any specific section
 - **For...of Loop**
 - **For...in Loop**
 
-## Function Types
+### Function Types
 
 - **Function Declarations**
 - **Function Expressions**
 - **Arrow Functions**
 
-## Callback
+### Callback
 
 - Definition and Use Cases
 - Passing Functions as Arguments
 
-## Returning Functions and Closure
+### Returning Functions and Closure
 
 - Understanding Closures
 - Practical Examples of Closures
 
-## Memory Allocation
+### Memory Allocation
 
 - How JavaScript Allocates Memory
 - Garbage Collection
 
-## Set and Map
+### Set and Map
 
 - **Set**
   - Creating Sets
@@ -514,57 +565,57 @@ Feel free to ask if you need further details or examples on any specific section
   - Creating Maps
   - Common Methods: `set()`, `get()`, `delete()`
 
-## Solving LeetCode Questions
+### Solving LeetCode Questions
 
 - Tips for Approaching Coding Challenges
 - Common Patterns to Recognize
 
-## Object-Oriented Programming
+### Object-Oriented Programming
 
 - Classes and Instances
 - Inheritance
 - Encapsulation
 - Polymorphism
 
-## Asynchronous JavaScript
+### Asynchronous JavaScript
 
 - Understanding the Event Loop
 - Callbacks vs Promises
 
-## Promise
+### Promise
 
 - Creating Promises
 - Handling Promise States: `then()`, `catch()`, `finally()`
 - Chaining Promises
 
-## Error Handling
+### Error Handling
 
 - Using `try...catch`
 - Custom Error Handling
 
-## Async and Await
+### Async and Await
 
 - Syntax and Usage
 - Converting Promises to Async/Await
 
-## JSON
+### JSON
 
 - Parsing JSON: `JSON.parse()`
 - Stringifying Objects: `JSON.stringify()`
 
-## Fetch API
+### Fetch API
 
 - Making GET and POST Requests
 - Handling Responses
 - Error Handling with Fetch
 
-## Using Local Storage
+### Using Local Storage
 
 - Storing Data: `localStorage.setItem()`
 - Retrieving Data: `localStorage.getItem()`
 - Removing Data: `localStorage.removeItem()`
 
-# Important:
+### Key concepts to master
 
 - How Javascript works
 - How javascript code is executed
@@ -583,22 +634,8 @@ Feel free to ask if you need further details or examples on any specific section
 - setTimeout
 - async & await
 
-# Projects:
 
-- Celcius to Farenheit - Done
-- Centimeter to Inches - Done
-- word Count - Done
-- FD interest rate calculator - Done
-- Select States - Done
-- Basic Calculator Using Vanilla Js without HTML
-- Job Eligibility Checker - Done
-- Color Flipper - Done
-- Currency Converter
-- Digital Clock
-- Weather App
-- Todo List
-
-## For Javascript coding Practice
+## Practice resources
 
 - https://edabit.com/challenges/javascript
 - https://www.hackerrank.com/domains/javascript
@@ -606,3 +643,7 @@ Feel free to ask if you need further details or examples on any specific section
 - https://javascript.info/
 - https://developer.mozilla.org/en-US/docs/Web/JavaScript
 - https://www.w3schools.com/js/DEFAULT.asp
+
+---
+
+Built by Sulthanul Arief — WebFarm Technovate (https://webfarmtech.com) · https://arief.pro
